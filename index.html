@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ular-Ularan 🐍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #e94560;
+            letter-spacing: 2px;
+        }
+
+        .score-container {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        #scoreBox { color: #a8ff78; }
+        #hiscoreBox { color: #f9d423; }
+
+        #board {
+            width: 360px;
+            height: 360px;
+            display: grid;
+            grid-template-rows: repeat(18, 1fr);
+            grid-template-columns: repeat(18, 1fr);
+            background-color: #16213e;
+            border: 3px solid #e94560;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .snake {
+            background-color: #a8ff78;
+            border-radius: 3px;
+            margin: 1px;
+        }
+
+        .head {
+            background-color: #56ab2f;
+            border-radius: 4px;
+            margin: 1px;
+        }
+
+        .food {
+            background-color: #e94560;
+            border-radius: 50%;
+            margin: 2px;
+        }
+
+        .hint {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Overlay START */
+        #startOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        #startOverlay h2 {
+            font-size: 1.8rem;
+            color: #a8ff78;
+            margin-bottom: 20px;
+        }
+
+        #startBtn {
+            padding: 12px 40px;
+            font-size: 1.2rem;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #startBtn:hover {
+            background-color: #c73652;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐍 Ular-Ularan</h1>
+
+    <div class="score-container">
+        <span id="scoreBox">Score: 0</span>
+        <span id="hiscoreBox">High Score: 0</span>
+    </div>
+
+    <div id="board"></div>
+    <p class="hint">Tekan tombol arah (↑ ↓ ← →) untuk bermain</p>
+
+    <!-- Overlay start -->
+    <div id="startOverlay">
+        <h2>🐍 Ular-Ularan</h2>
+        <button id="startBtn">▶ Mulai Game</button>
+    </div>
+
+    <script>
+        const board = document.getElementById('board');
+        const scoreBox = document.getElementById('scoreBox');
+        const hiscoreBox = document.getElementById('hiscoreBox');
+
+        // Klik tombol start → unlock audio, baru mulai game
+        document.getElementById('startBtn').addEventListener('click', () => {
+            document.getElementById('startOverlay').style.display = 'none';
+            // Unlock semua audio sekaligus
+            [foodsound, gameoversound, movesound, musicSound].forEach(a => {
+                a.play().catch(() => {});
+                a.pause();
+                a.currentTime = 0;
+            });
+            musicSound.loop = true;
+            musicSound.play().catch(err => console.log("musik error:", err));
+        });
+    </script>
+
+    <script src="Ular_Ularan.js"></script>
+</body>
+</html>
